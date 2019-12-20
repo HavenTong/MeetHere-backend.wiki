@@ -27,7 +27,7 @@ POST请求参数为JSON，后端通过`@RequestBody`进行接收。这种参数�
 Example: 
 
 ```java
-@Test
+    @Test
     @DisplayName("注册时，注册正确的用户")
     void shouldRegisterCorrectUser() throws Exception{
         CustomerRequest customerRequest = CustomerRequest.builder()
