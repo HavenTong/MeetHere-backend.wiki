@@ -6,6 +6,59 @@
 
 使用`validation-api`，通过注解形式进行数据校验
 
+### 依赖包含关系
+
+校验注解包含在`spring-boot-starter-web`里面
+
+```xml
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+```
+
+查看`spring-boot-starter-web`的子依赖：
+
+```xml
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-validation</artifactId>
+      <version>2.2.1.RELEASE</version>
+      <scope>compile</scope>
+      <exclusions>
+        <exclusion>
+          <artifactId>tomcat-embed-el</artifactId>
+          <groupId>org.apache.tomcat.embed</groupId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+```
+
+子依赖中包含了`spring-boot-starter-validation`，再查看该依赖的子依赖：
+
+```xml
+    <dependency>
+      <groupId>jakarta.validation</groupId>
+      <artifactId>jakarta.validation-api</artifactId>
+      <version>2.0.1</version>
+      <scope>compile</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.hibernate.validator</groupId>
+      <artifactId>hibernate-validator</artifactId>
+      <version>6.0.18.Final</version>
+      <scope>compile</scope>
+      <exclusions>
+        <exclusion>
+          <artifactId>validation-api</artifactId>
+          <groupId>javax.validation</groupId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+```
+
+可以发现，该子依赖中包含了`validation-api`，同时包含了它的实现`hibernate-validator`
+
 ### validation-api基本注解
 
 |            限制             |                             说明                             |
